@@ -406,15 +406,15 @@ unsigned int ok_utf8_strlen(const char *utf8) {
             } else {
                 skip = 3;
             }
+            in++;
             // Sanity check: check for malformed string
             for (int i = 0; i < skip; i++) {
-                in++;
                 if (*in < 128) {
                     break;
                 }
+                in++;
             }
             len++;
-            in++;
         }
     }
     return len;
