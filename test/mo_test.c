@@ -55,6 +55,23 @@ int gettext_test(const char *path, bool verbose) {
     }
     ok_mo_free(mo_zh);
 
+    char *truncated_utf8 = malloc(5);
+    if (!truncated_utf8) {
+        printf("Failure: malloc\n");
+        return 1;
+    }
+    memcpy(truncated_utf8, "\x20\x83\xb8\xed\x00", 5);
+    if (ok_utf8_strlen(truncated_utf8) != 4) {
+        printf("Failure: truncated utf8 length\n");
+        free(truncated_utf8);
+        return 1;
+    }
+    free(truncated_utf8);
+    if (ok_utf8_strlen("\xed" "a") != 2) {
+        printf("Failure: truncated utf8 before ascii\n");
+        return 1;
+    }
+
     free(en_file);
     free(es_file);
     free(zh_file);
